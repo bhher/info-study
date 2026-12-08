@@ -28,7 +28,13 @@ const CIRCLED = '①②③④⑤';
 // ------------------------------------------------------------
 // 공통 도우미
 // ------------------------------------------------------------
-const read = (file) => fs.readFileSync(path.join(INFO, file), 'utf8').replace(/\r\n/g, '\n');
+/** info 폴더를 먼저 보고, 없으면 프로젝트 루트의 같은 이름 파일을 읽습니다. */
+const read = (file) => {
+  const candidates = [path.join(INFO, file), path.join(ROOT, file)];
+  const found = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!found) throw new Error(`자료 파일을 찾을 수 없어요: ${file}`);
+  return fs.readFileSync(found, 'utf8').replace(/\r\n/g, '\n');
+};
 const stripBold = (text) => String(text).replace(/\*\*/g, '').trim();
 const pad = (n, size = 2) => String(n).padStart(size, '0');
 
@@ -375,6 +381,9 @@ const PRACTICAL_FILES = [
   '2025-정보처리기사-실기-1회-복원문제-해설.md',
   '정보처리기사-2025년-2회-실기-복원문제-해설.md',
   '2025년-3회-실기-복원문제-해설.md',
+  '2026-정보처리기사-실기-1회-복원문제-해설.md',
+  '2026-정보처리기사-실기-2회-복원문제-해설.md',
+  '2026-정보처리기사-실기-3회-복원문제-해설.md',
 ];
 
 const ITEM_HEADING = /^## (?:📋\s*)?(?:문제\s*)?(\d+)\s*[.:]\s*(.+)$/;
@@ -461,13 +470,13 @@ function classifyPractical(title, q) {
   const t = `${title} ${q}`;
   if (/\bJava\b|자바/i.test(title)) return 'Java';
   if (/Python|파이썬/i.test(title)) return 'Python';
-  if (/C\s*언어|포인터|\bC\b\s*(프로그램|코드)/i.test(title)) return 'C언어';
-  if (/\bSQL\b|SELECT|INSERT|UPDATE|DELETE|GRANT|REVOKE|VIEW|뷰|인덱스|조인|JOIN|트랜잭션|릴레이션|정규화|관계\s*(대수|해석)|데이터베이스|\bDB\b|키\b|무결성|\bDDL\b|\bDML\b|\bDCL\b|\bERD\b/i.test(title)) return '데이터베이스·SQL';
-  if (/보안|암호|공격|취약|인증|해시|방화벽|침입|\bSSL\b|\bTLS\b|\bXSS\b|CSRF|\bSQL\s*삽입|OAuth|\bDRM\b|접근\s*통제/i.test(title)) return '보안';
-  if (/네트워크|프로토콜|\bIP\b|\bTCP\b|\bUDP\b|라우팅|\bOSI\b|\bARP\b|\bDNS\b|서브넷|\bVLAN\b|\bNAT\b|패킷|통신|\bHTTP|\bSNMP\b|\bFTP\b|\bSMTP\b/i.test(title)) return '네트워크';
+  if (/C\s*언어|포인터|\bC\b\s*(프로그램|코드)|^C\s*[—–-]/i.test(title)) return 'C언어';
+  if (/\bSQL\b|SELECT|INSERT|UPDATE|DELETE|GRANT|REVOKE|VIEW|뷰|인덱스|조인|JOIN|트랜잭션|릴레이션|정규형|정규화|관계\s*(대수|해석)|데이터베이스|\bDB\b|키\b|무결성|\bDDL\b|\bDML\b|\bDCL\b|\bERD\b/i.test(title)) return '데이터베이스·SQL';
+  if (/보안|암호|공격|취약|인증|해시|방화벽|침입|정보보호|\bSSL\b|\bTLS\b|\bXSS\b|CSRF|\bSQL\s*삽입|OAuth|\bDRM\b|접근\s*통제/i.test(title)) return '보안';
+  if (/네트워크|프로토콜|\bHDLC\b|\bIP\b|\bTCP\b|\bUDP\b|라우팅|\bOSI\b|\bARP\b|\bDNS\b|서브넷|\bVLAN\b|\bNAT\b|패킷|통신|브로드캐스트|\bFLSM\b|\bHTTP|\bSNMP\b|\bFTP\b|\bSMTP\b/i.test(title)) return '네트워크';
   if (/테스트|결함|커버리지|블랙박스|화이트박스|리팩토링|\bV\s*모델|\bCMMI\b|\bSPICE\b|소스\s*코드\s*품질/i.test(title)) return '테스트';
   if (/UML|디자인\s*패턴|싱글톤|팩토리|옵저버|데코레이터|객체|클래스\s*다이어그램|결합도|응집도|애자일|스크럼|XP|폭포수|나선|요구\s*사항|소프트웨어|\bCOCOMO\b|\bLOC\b|형상|\bDFD\b|\bUI\b|\bUX\b|화면|아키텍처|\bMVC\b|\bERP\b|프로젝트|\bCPM\b|\bPERT\b/i.test(title)) return '소프트웨어 공학';
-  if (/운영\s*체제|\bOS\b|프로세스|스케줄링|\bFIFO\b|\bLRU\b|메모리|페이징|교착|리눅스|Linux|유닉스|UNIX|chmod|명령어|\bRAID\b|디스크|파일\s*구조|인터럽트/i.test(title)) return '운영체제';
+  if (/운영\s*체제|\bOS\b|프로세스|스케줄링|\bSRT\b|대기시간|\bFIFO\b|\bLRU\b|메모리|페이징|교착|리눅스|Linux|유닉스|UNIX|chmod|명령어|\bRAID\b|디스크|파일\s*구조|인터럽트/i.test(title)) return '운영체제';
   if (/알고리즘|정렬|탐색|자료\s*구조|스택|큐|트리|그래프|재귀|비트|연산|배열|문자열|반복문|제어문/i.test(t.slice(0, 200))) return '알고리즘·자료구조';
   return '기타 이론';
 }
@@ -876,4 +885,7 @@ export const NOTE_GROUPS = ${JSON.stringify([...new Set(notes.map((n) => n.group
   console.log('요약노트       :', notes.length);
 }
 
-main();
+const invoked = process.argv[1] ? path.resolve(process.argv[1]) : '';
+if (invoked === fileURLToPath(import.meta.url)) main();
+
+export { buildPracticalFromExamFile };
