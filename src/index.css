@@ -124,6 +124,7 @@ li {
 .main {
   flex: 1;
   width: 100%;
+  min-width: 0;
   max-width: 1120px;
   margin: 0 auto;
   padding: 24px 16px 48px;
@@ -259,6 +260,8 @@ li {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
 }
 .panel-title {
   font-size: 1.1rem;
@@ -579,7 +582,7 @@ li {
   gap: 10px;
 }
 .info-grid.two {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .info-grid li {
   display: flex;
@@ -782,6 +785,8 @@ li {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -811,6 +816,8 @@ li {
 
 /* 지문 */
 .passage {
+  min-width: 0;
+  max-width: 100%;
   padding: 14px 16px;
   border-radius: 10px;
   background: #f6f9fd;
@@ -1338,8 +1345,11 @@ li {
 
 .home-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+.home-grid > * {
+  min-width: 0;
 }
 .home-grid .wide,
 .stat-grid {
@@ -1375,7 +1385,7 @@ li {
 
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 .stat-card {
@@ -1449,7 +1459,7 @@ li {
 }
 .today-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 20px;
   align-items: start;
 }
@@ -1460,7 +1470,7 @@ li {
   .study-layout,
   .exam-layout,
   .exam-ready {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .sidebar,
   .q-nav {
@@ -1477,10 +1487,10 @@ li {
     grid-template-columns: repeat(10, 1fr);
   }
   .home-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .stat-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .exam-bar {
     top: 62px;
@@ -1582,6 +1592,8 @@ li {
   border-radius: 10px;
   background: #0f1b2d;
   color: #e6edf7;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   line-height: 1.55;
 }
@@ -1712,7 +1724,7 @@ li {
 }
 .term-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 14px;
   align-items: start;
 }
