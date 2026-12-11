@@ -648,6 +648,7 @@ const NOTE_FILES = [
   ['ch05', '정보처리기사-실기-05-인터페이스-구현-정리.md', '05 인터페이스 구현', '실기 단원별 정리'],
   ['ch06', '정보처리기사-실기-06-서버-프로그램-구현-정리.md', '06 서버 프로그램 구현', '실기 단원별 정리'],
   ['ch07', '정보처리기사-실기-06-프로그래밍-언어-활용-정리.md', '07 프로그래밍 언어 활용', '실기 단원별 정리'],
+  ['ch08', '정보처리기사-실기-08-SQL-응용-정리.md', '08 SQL 응용', '실기 단원별 정리'],
   ['ch09', '정보처리기사-실기-09-소프트웨어-개발-보안-구축-정리.md', '09 소프트웨어 개발 보안 구축', '실기 단원별 정리'],
   ['ch10', '정보처리기사-실기-10-애플리케이션-테스트-관리-정리.md', '10 애플리케이션 테스트 관리', '실기 단원별 정리'],
   ['ch11', '정보처리기사-실기-11-응용-SW-기초-기술-활용-정리.md', '11 응용 SW 기초 기술 활용', '실기 단원별 정리'],
@@ -659,7 +660,20 @@ function buildNotes() {
   fs.mkdirSync(NOTES_DIR, { recursive: true });
   const index = [];
   for (const [id, file, title, group] of NOTE_FILES) {
-    const text = read(file);
+    let text;
+    try {
+      text = read(file);
+    } catch (error) {
+      const local = path.join(NOTES_DIR, `${id}.md`);
+      if (!fs.existsSync(local)) throw error;
+      text = fs.readFileSync(local, 'utf8').replace(/\r\n/g, '\n');
+    }
+    if (id === 'ch07') {
+      text = text
+        .replaceAll('06 프로그래밍 언어 활용', '07 프로그래밍 언어 활용')
+        .replaceAll('「Ⅵ. 프로그래밍 언어 활용」', '「Ⅶ. 프로그래밍 언어 활용」')
+        .replaceAll('6장 프로그래밍 언어 활용', '7장 프로그래밍 언어 활용');
+    }
     fs.writeFileSync(path.join(NOTES_DIR, `${id}.md`), text, 'utf8');
     // 첫 번째 소제목 아래 한두 줄을 요약으로 사용
     const body = text

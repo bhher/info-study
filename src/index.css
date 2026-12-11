@@ -242,12 +242,35 @@ li {
 }
 
 .site-footer {
-  padding: 24px 16px;
+  padding: 24px 16px 32px;
   text-align: center;
   background: #fff;
   border-top: 1px solid var(--border);
   color: var(--navy);
   font-size: 0.9rem;
+}
+.footer-meta {
+  max-width: 720px;
+  margin: 14px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footer-meta ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 /* ---------- 3. 공통 부품 ---------- */
@@ -975,6 +998,7 @@ li {
   gap: 4px;
   color: var(--muted);
   font-size: 0.92rem;
+  word-break: keep-all;
 }
 .notice-list li::before {
   content: '• ';
@@ -1497,8 +1521,8 @@ li {
   }
 }
 
-/* 모바일 */
-@media (max-width: 720px) {
+/* 메뉴 8개가 한 줄에 잘리지 않도록 태블릿·휴대폰은 햄버거로 접습니다. */
+@media (max-width: 1100px) {
   .hamburger {
     display: block;
   }
@@ -1522,6 +1546,10 @@ li {
     padding: 12px 14px;
     border-radius: 10px;
   }
+}
+
+/* 모바일 */
+@media (max-width: 720px) {
   .logo-text small {
     display: none;
   }
@@ -1945,6 +1973,14 @@ li {
 .exam-pick.active {
   border-color: var(--blue);
   background: var(--blue-soft);
+}
+.exam-pick-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  word-break: keep-all;
+  line-height: 1.35;
 }
 .pass-badge {
   display: block;

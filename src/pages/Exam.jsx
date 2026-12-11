@@ -143,7 +143,16 @@ function Exam() {
                 aria-pressed={item.id === examId}
               >
                 <span className="badge">{item.kind}</span>
-                <strong>{item.title}</strong>
+                <strong className="exam-pick-title">
+                  {item.title.startsWith('실기 단답형 모의고사 ') ? (
+                    <>
+                      실기 단답형
+                      <span>{item.title.slice('실기 단답형 '.length)}</span>
+                    </>
+                  ) : (
+                    item.title
+                  )}
+                </strong>
                 <span className="muted small">{item.questions.length}문제</span>
               </button>
             ))}
@@ -189,7 +198,7 @@ function Exam() {
               <li>문제 번호를 눌러 원하는 문제로 이동할 수 있어요.</li>
               <li>제출하기 전에는 답을 얼마든지 바꿀 수 있어요.</li>
               <li>시간이 끝나면 자동으로 제출돼요.</li>
-              <li>합격 기준은 {exam.passScore}점 이상이에요.</li>
+              <li>{`합격 기준은 ${exam.passScore}점 이상이에요.`}</li>
             </ul>
 
             <button className="btn btn-primary btn-large" onClick={handleStart}>

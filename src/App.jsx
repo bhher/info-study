@@ -48,6 +48,32 @@ function App() {
       <footer className="site-footer">
         <p>Info Study · 정보처리기사 필기 · 실기 · SQLD 대비 학습 사이트</p>
         <p className="muted small">학습 기록은 이 브라우저(localStorage)에만 저장됩니다.</p>
+        <div className="footer-meta">
+          <p>
+            <strong>2026년 시험 일정</strong>
+            <span className="muted"> · 한국산업인력공단 큐넷 종목 정보</span>
+          </p>
+          <ul>
+            <li>1회 — 필기 1.30~3.3, 실기 필답 4.18, 최종 발표 6.12</li>
+            <li>2회 — 필기 5.9~5.29, 실기 필답 7.19, 최종 발표 9.11</li>
+            <li>3회 — 필기 8.7~9.1, 실기 필답 10.25, 최종 발표 12.18</li>
+          </ul>
+          <p className="muted small">
+            필기 합격은 과목당 40점 이상·평균 60점 이상, 실기는 100점 만점에 60점 이상입니다. 2027년 회차 날짜는 큐넷 공고 전이라 여기 적지 않았습니다.
+          </p>
+          <p className="muted small">
+            출제 범위는 큐넷 자료실의 정보처리기사 출제기준(2026.1.1~2026.12.31)을 따릅니다. 필기는 소프트웨어 설계·소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축관리, 실기는 정보처리 실무(필답형)입니다.
+          </p>
+          <p className="footer-links">
+            <a href="https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=1320" target="_blank" rel="noreferrer">
+              큐넷 시험 일정
+            </a>
+            <a href="https://www.q-net.or.kr/cst006.do?id=cst00602&code=1202" target="_blank" rel="noreferrer">
+              큐넷 출제기준
+            </a>
+            <span>내용 업데이트 2026-12-11</span>
+          </p>
+        </div>
       </footer>
     </div>
   );
