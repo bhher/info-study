@@ -44,10 +44,10 @@ function Home() {
       {/* 환영 영역 */}
       <section className="hero">
         <div>
-          <p className="hero-sub">정보처리기사 필기 · 실기 · SQLD 대비</p>
+          <p className="hero-sub">정보처리기사 · 컴활 1급·2급 · 웹디자인기능사</p>
           <h1>오늘도 한 걸음씩, 합격에 가까워져요</h1>
           <p className="hero-desc">
-            용어 암기, 단답형·필기 문제 풀이, 실기 기출, 모의고사와 오답노트로 합격 실력을 만들어 보세요.
+            용어 암기, 단답형·필기 문제 풀이, 실기 기출, 모의고사와 요약노트로 합격 실력을 만들어 보세요.
           </p>
           <div className="hero-actions">
             <Link className="btn btn-light" to="/today">
@@ -57,6 +57,24 @@ function Home() {
               📝 모의고사 풀기
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="panel cert-panel">
+        <h2 className="panel-title">자격 시험 요약노트</h2>
+        <div className="cert-grid">
+          <Link to="/notes/com1-exam" className="note-card">
+            <strong>컴활 1급</strong>
+            <p className="muted small">필기 3과목, 실기 엑셀·액세스. 과목별 70점과 2027 개정.</p>
+          </Link>
+          <Link to="/notes/com2-exam" className="note-card">
+            <strong>컴활 2급</strong>
+            <p className="muted small">필기 2과목, 실기 엑셀 40분. 함수와 2027 개정.</p>
+          </Link>
+          <Link to="/notes/web-01" className="note-card">
+            <strong>웹디자인기능사 필기</strong>
+            <p className="muted small">60문항·60분·60점. 디자인·색채·HTML·CSS 요점.</p>
+          </Link>
         </div>
       </section>
 

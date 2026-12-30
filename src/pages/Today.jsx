@@ -39,7 +39,10 @@ function Today() {
   const termList = useMemo(() => pickByDate(SHORT_QUESTIONS, TODAY_COUNTS.terms, dateString), [dateString]);
   const quizList = useMemo(() => pickByDate(CHOICE_QUESTIONS, TODAY_COUNTS.quiz, dateString), [dateString]);
   const practical = useMemo(() => pickByDate(DAILY_PRACTICAL, 1, dateString)[0], [dateString]);
-  const note = useMemo(() => pickByDate(NOTE_LIST, 1, dateString)[0], [dateString]);
+  const note = useMemo(
+    () => pickByDate(NOTE_LIST.filter((item) => item.group === '실기 단원별 정리' || item.group === 'SQL'), 1, dateString)[0],
+    [dateString]
+  );
 
   const progress = calcTodayProgress(today);
   const quizCorrect = quizList.filter((q) => today.quiz[q.id] === q.answer).length;

@@ -4,8 +4,10 @@
 //   - title   : 제목
 //   - group   : 묶음 이름
 //   - summary : 한 줄 소개
-// ※ scripts/buildData.mjs 가 info/ 폴더의 md 파일에서 자동으로 만든 파일입니다. 직접 고치지 마세요.
+// 정보처리기사 노트는 scripts/buildData.mjs 가 만들고,
+// 컴활·웹디자인 노트는 src/data/certNotes.js 에서 이어 붙입니다.
 // ============================================================
+import { CERT_GROUPS, CERT_NOTES } from './certNotes.js';
 
 export const NOTE_LIST = [
   {"id":"ch01","title":"01 요구사항 확인","group":"실기 단원별 정리","summary":"NCS·교재에서 통상 「Ⅰ. 요구사항 확인」 또는 1장 요구사항 확인으로 묶이는 범위입니다. 실기(필답형·단답형)에서는 용어·특징·절차·산출물을 짧게 쓰는 형태가","length":3293},
@@ -21,7 +23,8 @@ export const NOTE_LIST = [
   {"id":"ch11","title":"11 응용 SW 기초 기술 활용","group":"실기 단원별 정리","summary":"실기·서술형에서 운영체제(OS) 개념·특징, 쉘·커널, Windows·Unix/Linux 계열 OS, 명령어, 파일 퍼미션(chmod), 메모리 관리(반입·배치·","length":5229},
   {"id":"sql1","title":"SQL 기출 정리 (2020~2024)","group":"SQL","summary":"안녕하세요.","length":13183},
   {"id":"sql2","title":"SQL 응용 정리","group":"SQL","summary":"CREATE TABLE STUDENT (","length":4931},
+  ...CERT_NOTES,
 ];
 
-export const NOTE_GROUPS = ["실기 단원별 정리","SQL"];
+export const NOTE_GROUPS = ["실기 단원별 정리","SQL", ...CERT_GROUPS];
 

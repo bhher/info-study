@@ -1367,6 +1367,14 @@ li {
   margin-top: 18px;
 }
 
+.cert-panel {
+  margin-bottom: 18px;
+}
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
 .home-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1510,7 +1518,8 @@ li {
   .q-nav-grid {
     grid-template-columns: repeat(10, 1fr);
   }
-  .home-grid {
+  .home-grid,
+  .cert-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .stat-grid {

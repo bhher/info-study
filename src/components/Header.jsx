@@ -41,7 +41,7 @@ function Header() {
           <span className="logo-mark">IT</span>
           <span className="logo-text">
             <strong>Info Study</strong>
-            <small>정보처리기사 필기·실기 대비</small>
+            <small>정보처리기사 · 컴활 · 웹디자인</small>
           </span>
         </Link>
 

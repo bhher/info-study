@@ -46,7 +46,7 @@ function App() {
         </Routes>
       </main>
       <footer className="site-footer">
-        <p>Info Study · 정보처리기사 필기 · 실기 · SQLD 대비 학습 사이트</p>
+        <p>Info Study · 정보처리기사 · 컴활 · 웹디자인기능사 학습 사이트</p>
         <p className="muted small">학습 기록은 이 브라우저(localStorage)에만 저장됩니다.</p>
         <div className="footer-meta">
           <p>
@@ -71,7 +71,18 @@ function App() {
             <a href="https://www.q-net.or.kr/cst006.do?id=cst00602&code=1202" target="_blank" rel="noreferrer">
               큐넷 출제기준
             </a>
-            <span>내용 업데이트 2026-12-11</span>
+            <span>내용 업데이트 2026-12-30</span>
+          </p>
+          <p className="muted small">
+            컴퓨터활용능력은 대한상공회의소 상시시험이고, 웹디자인기능사(웹디자인개발기능사)는 한국산업인력공단 큐넷 종목입니다. 일정은 접수 전에 각 시행처 공지를 확인하세요.
+          </p>
+          <p className="footer-links">
+            <a href="https://license.korcham.net" target="_blank" rel="noreferrer">
+              대한상공회의소 자격평가
+            </a>
+            <a href="https://www.q-net.or.kr" target="_blank" rel="noreferrer">
+              큐넷
+            </a>
           </p>
         </div>
       </footer>

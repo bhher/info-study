@@ -32,9 +32,10 @@ function NoteView({ note }) {
     };
   }, [note.id]);
 
-  const index = NOTE_LIST.findIndex((item) => item.id === note.id);
-  const prev = NOTE_LIST[index - 1];
-  const next = NOTE_LIST[index + 1];
+  const groupNotes = NOTE_LIST.filter((item) => item.group === note.group);
+  const index = groupNotes.findIndex((item) => item.id === note.id);
+  const prev = groupNotes[index - 1];
+  const next = groupNotes[index + 1];
   const isRead = readNotes.includes(note.id);
 
   return (
