@@ -63,13 +63,13 @@ function Home() {
       <section className="panel cert-panel">
         <h2 className="panel-title">자격 시험 요약노트</h2>
         <div className="cert-grid">
-          <Link to="/notes/com1-exam" className="note-card">
+          <Link to="/notes/com1-01" className="note-card">
             <strong>컴활 1급</strong>
-            <p className="muted small">필기 3과목, 실기 엑셀·액세스. 과목별 70점과 2027 개정.</p>
+            <p className="muted small">필기 3과목, 실기 엑셀·액세스. 과목별 70점과 합격 기준.</p>
           </Link>
-          <Link to="/notes/com2-exam" className="note-card">
+          <Link to="/notes/com2-01" className="note-card">
             <strong>컴활 2급</strong>
-            <p className="muted small">필기 2과목, 실기 엑셀 40분. 함수와 2027 개정.</p>
+            <p className="muted small">필기 2과목, 실기 엑셀 40분. 함수와 합격 기준.</p>
           </Link>
           <Link to="/notes/web-01" className="note-card">
             <strong>웹디자인기능사 필기</strong>

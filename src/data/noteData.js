@@ -28,3 +28,13 @@ export const NOTE_LIST = [
 
 export const NOTE_GROUPS = ["실기 단원별 정리","SQL", ...CERT_GROUPS];
 
+// 홈 카드나 예전 주소로 들어와도 실제 노트 id로 연결합니다.
+export const NOTE_ALIASES = {
+  "computer-1": "com1-01",
+  "computer-2": "com2-01",
+  "web-design": "web-01",
+  com1: "com1-01",
+  com2: "com2-01",
+  web: "web-01",
+};
+

@@ -5,8 +5,8 @@
 //   노트 본문은 src/notes/*.md 파일이며, 읽을 때만 불러옵니다. (import.meta.glob 의 지연 로딩)
 // ============================================================
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { NOTE_GROUPS, NOTE_LIST } from '../data/noteData';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { NOTE_ALIASES, NOTE_GROUPS, NOTE_LIST } from '../data/noteData';
 import { useStudy } from '../context/StudyContext';
 import Markdown from '../components/Markdown';
 import ProgressBar from '../components/ProgressBar';
@@ -80,6 +80,8 @@ function Notes() {
 
   // 주소에 노트 번호가 있으면 읽기 화면
   if (noteId) {
+    const aliasId = NOTE_ALIASES[noteId];
+    if (aliasId) return <Navigate to={`/notes/${aliasId}`} replace />;
     const note = NOTE_LIST.find((item) => item.id === noteId);
     if (!note) {
       return (
