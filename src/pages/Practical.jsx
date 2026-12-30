@@ -54,7 +54,7 @@ function Practical() {
 
   const filtered = useMemo(() => {
     const text = keyword.trim().toLowerCase();
-    return PRACTICAL_LIST.filter((item) => {
+    const rows = PRACTICAL_LIST.filter((item) => {
       if (category === FAVORITE_KEY && !favoritePractical.includes(item.id)) return false;
       if (category !== '전체' && category !== FAVORITE_KEY && item.category !== category) return false;
       if (exam !== '전체' && item.exam !== exam) return false;
@@ -66,6 +66,13 @@ function Practical() {
         item.answer.toLowerCase().includes(text)
       );
     });
+    if (exam !== '전체') {
+      rows.sort((a, b) => {
+        const rank = (item) => (item.source === '실기 기출·복원문제' ? 0 : 1);
+        return rank(a) - rank(b) || a.no - b.no;
+      });
+    }
+    return rows;
   }, [category, exam, keyword, onlyTodo, donePractical, favoritePractical]);
 
   const categoryItems = [
